@@ -15,7 +15,12 @@ export const EASE: Record<"rise" | "fall" | "settle", Bezier> = {
 /** Brass and chips snap into place with a little bounce. */
 export const SNAP = { type: "spring", stiffness: 520, damping: 20 } as const;
 /** Dice sliding across felt to a new seat. */
-export const GLIDE = { type: "spring", stiffness: 380, damping: 27 } as const;
+export const GLIDE = { type: "spring", stiffness: 230, damping: 23 } as const;
+/** The same slide, for seats moved by drag and drop. */
+export const SEAT_GLIDE = {
+  duration: 300,
+  easing: "cubic-bezier(0.34, 1.3, 0.64, 1)",
+};
 
 export const THROW_SECONDS = 0.78;
 /** Point in the throw where the die first hits the felt and its value is known. */

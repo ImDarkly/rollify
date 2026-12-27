@@ -28,6 +28,7 @@ import {
 } from "framer-motion";
 import { Plus } from "lucide-react";
 import useDiceStore from "@/zustand/diceStore";
+import useGlide from "@/hooks/useGlide";
 import DieFace from "./die-face";
 import SortableDie from "./sortable-die";
 import { faceLabel, formatValue, isUnrolled } from "@/lib/label";
@@ -67,6 +68,7 @@ export default function Felt({
   const [liftedId, setLiftedId] = useState<UniqueIdentifier | null>(null);
   const lifted = dice.find((d) => d.id === liftedId);
 
+  const { table, halt, release } = useGlide();
   const lamp = useAnimationControls();
   const tilt = useSpring(REST_TILT, { stiffness: 260, damping: 14 });
   const lastX = useRef(0);
@@ -110,6 +112,7 @@ export default function Felt({
   );
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    release(String(active.id));
     setLiftedId(null);
     if (!over || active.id === over.id) return;
     const from = dice.findIndex((d) => d.id === active.id);
@@ -143,13 +146,17 @@ export default function Felt({
       onDragStart={({ active }) => {
         onSelect(null);
         setLiftedId(active.id);
+        halt();
         lastX.current = 0;
         tilt.jump(0);
         tilt.set(REST_TILT);
       }}
       onDragMove={reducedMotion ? undefined : swing}
       onDragEnd={handleDragEnd}
-      onDragCancel={() => setLiftedId(null)}
+      onDragCancel={({ active }) => {
+        release(String(active.id));
+        setLiftedId(null);
+      }}
     >
       <main
         className={cn("felt", dice.length > 9 && "felt--busy")}
@@ -162,7 +169,7 @@ export default function Felt({
         </div>
         <div className="felt__line" />
         <motion.div className="felt__scroll" layoutScroll>
-          <div className="felt__dice">
+          <div className="felt__dice" ref={table}>
             {dice.length === 0 && (
               <button
                 type="button"
@@ -189,7 +196,7 @@ export default function Felt({
                   return (
                     <motion.div
                       key={die.id}
-                      layout="position"
+                      layout
                       layoutDependency={`${dice.length}:${jumpId}`}
                       initial={{ y: -110, scale: 1.25, rotate: -14, opacity: 0 }}
                       animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}

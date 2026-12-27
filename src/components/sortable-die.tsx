@@ -33,6 +33,8 @@ export default function SortableDie({
     isDragging,
   } = useSortable({
     id: die.id,
+    // useGlide moves the dice once a drag is over.
+    animateLayoutChanges: () => false,
     transition: { duration: 260, easing: "cubic-bezier(0.34, 1.4, 0.64, 1)" },
   });
 
@@ -57,6 +59,7 @@ export default function SortableDie({
   return (
     <div
       ref={setNodeRef}
+      data-die={die.id}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className="seat"
       {...attributes}
