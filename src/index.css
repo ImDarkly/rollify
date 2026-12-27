@@ -144,13 +144,18 @@ button {
 .table--wide .felt { --die: 124px; border-radius: 18px; }
 .table--wide .felt--busy { --die: 96px; }
 
-/* the pool of lamplight: drifts on its own, swings when dice are thrown */
+/* the pool of lamplight: drifts on its own, swings when dice are thrown.
+   The clipping frame stays still so light never spills onto the wood. */
 .felt__lamp {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
+}
+.felt__swing {
+  position: absolute;
+  inset: 0;
 }
 .felt__lamp i {
   position: absolute;

@@ -155,9 +155,11 @@ export default function Felt({
         className={cn("felt", dice.length > 9 && "felt--busy")}
         onClick={() => onSelect(null)}
       >
-        <motion.div className="felt__lamp" animate={lamp} aria-hidden="true">
-          <i />
-        </motion.div>
+        <div className="felt__lamp" aria-hidden="true">
+          <motion.div className="felt__swing" animate={lamp}>
+            <i />
+          </motion.div>
+        </div>
         <div className="felt__line" />
         <motion.div className="felt__scroll" layoutScroll>
           <div className="felt__dice">
