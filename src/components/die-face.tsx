@@ -47,7 +47,10 @@ export default function DieFace({
   const shadow = useAnimationControls();
   const puff = useAnimationControls();
   const [scramble, setScramble] = useState<string | null>(null);
-  const [arrival] = useState(thudDelay);
+  // Both classes go once their animation has played: reordering re-inserts some
+  // of the dice in the page, which would replay any CSS animation left on them.
+  const [arrival, setArrival] = useState(thudDelay);
+  const [popping, setPopping] = useState(false);
   const tumbling = tumbleDelay !== undefined;
 
   // Read at take-off only; the throw outlives `tumbling`, which ends on contact.
@@ -121,6 +124,7 @@ export default function DieFace({
     return () => {
       window.clearInterval(flicker);
       setScramble(null);
+      setPopping(true);
     };
   }, [tumbling, min, max]);
 
@@ -152,13 +156,17 @@ export default function DieFace({
         className="die__body"
         style={{ transformPerspective: 420 }}
         animate={body}
+        onAnimationEnd={({ animationName }) => {
+          if (animationName === "thud") setArrival(undefined);
+          if (animationName === "pop") setPopping(false);
+        }}
       >
         <span
           // A fresh element on contact plays the pop as the result shows.
           key={tumbling ? "rolling" : "resting"}
           className={cn(
             "die__value",
-            !tumbling && hasBeenThrown.current && "die__value--pop",
+            !tumbling && popping && "die__value--pop",
           )}
           style={{ "--len": Math.max(2, shown.length) } as CSSProperties}
         >

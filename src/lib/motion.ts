@@ -31,6 +31,16 @@ export const DND_DROP_MS = 200;
 const STAGGER_SECONDS = 0.07;
 const MAX_SPREAD_SECONDS = 0.5;
 
+/** The knock felt by every die that changed seat, spreading from the drop. */
+export const JOLT_FRAMES: Keyframe[] = [
+  { transform: "none" },
+  { transform: "translateY(4%) scale(1.09, 0.88)", offset: 0.24 },
+  { transform: "translateY(-4%) scale(0.98, 1.04)", offset: 0.6 },
+  { transform: "none" },
+];
+export const JOLT_MS = 300;
+export const JOLT_STEP_MS = 35;
+
 /** Seconds between dice, shrinking so a big handful never drags. */
 export const staggerFor = (count: number) =>
   Math.min(STAGGER_SECONDS, MAX_SPREAD_SECONDS / Math.max(1, count));
