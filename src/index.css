@@ -767,20 +767,12 @@ button {
   outline: none;
 }
 .drawer .nameplate-input::placeholder { color: #d3a98a; }
-/* brass pull with three pin holes */
 .drawer__pull {
   width: 74px;
   height: 11px;
   margin: 0 auto 16px;
   border-radius: 6px;
-  background:
-    radial-gradient(circle at 50% 50%, #3a1c0a 1.5px, rgb(255 240 200 / 0.55) 1.9px, transparent 2.4px)
-      center / 12px 100% no-repeat,
-    radial-gradient(circle at 50% 50%, #3a1c0a 1.5px, rgb(255 240 200 / 0.55) 1.9px, transparent 2.4px)
-      calc(50% - 12px) / 12px 100% no-repeat,
-    radial-gradient(circle at 50% 50%, #3a1c0a 1.5px, rgb(255 240 200 / 0.55) 1.9px, transparent 2.4px)
-      calc(50% + 12px) / 12px 100% no-repeat,
-    linear-gradient(#f7dc97, #b98831);
+  background: linear-gradient(#f7dc97, #b98831);
   box-shadow: 0 3px 0 var(--brass-lo), 0 5px 5px rgb(0 0 0 / 0.5);
 }
 
