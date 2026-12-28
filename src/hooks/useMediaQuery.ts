@@ -1,21 +1,17 @@
-import { useState, useEffect } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState<boolean>(false);
+export default function useMediaQuery(query: string): boolean {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    [query],
+  );
 
-  useEffect(() => {
-    const mediaQueryList = window.matchMedia(query);
-    const documentChangeHandler = () => setMatches(mediaQueryList.matches);
-
-    mediaQueryList.addEventListener('change', documentChangeHandler);
-    setMatches(mediaQueryList.matches);
-
-    return () => {
-      mediaQueryList.removeEventListener('change', documentChangeHandler);
-    };
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+  );
 }
-
-export default useMediaQuery;
